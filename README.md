@@ -39,8 +39,13 @@
 - [text](https://adventofcode.com/2019/day/8)
 - [solution](8.py)
 
+### Day 9: Sensor Boost
+- [text](https://adventofcode.com/2019/day/9)
+- [solution](9.py)
+
 ### All intcode tasks
 *For me to know what i need to fix every time I change the API*
 - [day 2](2.py)
 - [day 5](5.py)
 - [day 7](7.py)
+- [day 9](9.py)

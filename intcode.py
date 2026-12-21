@@ -7,19 +7,26 @@ class Intcode:
 		self.input_pointer = 0
 		self.waiting_for_input = False
 		self.output: list[int] = []
+		self.relative_base = 0
 
 	def read(self, n: int = 1) -> tuple[int,...]:
 		values = tuple(self.program[self.pointer:self.pointer+n])
 		self.pointer += n
 		return values
 
-	def interpret_parameter(self, mode: int, parameter: int) -> int:
-		if mode == 0:
-			return self.program[parameter]
-		elif mode == 1:
-			return parameter
-		else:
-			raise ValueError(f"Unknown parameter mode {mode}")
+	def read_memory(self, address: int, mode: int) -> int:
+		if mode == 1:
+			return address
+		address = address if mode == 0 else self.relative_base + address
+		if address >= len(self.program):
+			return 0
+		return self.program[address]
+
+	def write_memory(self, address: int, value: int, mode: int):
+		address = address if mode == 0 else self.relative_base + address
+		if address >= len(self.program):
+			self.program.extend([0] * (address - len(self.program) + 1))
+		self.program[address] = value
 
 	def read_input(self) -> int|None:
 		if self.input_pointer < len(self.input):
@@ -37,42 +44,47 @@ class Intcode:
 		opcode = full_opcode % 100
 		if opcode == 1:
 			in1, in2, out = self.read(3)
-			m1, m2 = extract_parameter_modes(full_opcode, 2)
-			self.program[out] = self.interpret_parameter(m1, in1) + self.interpret_parameter(m2, in2)
+			m1, m2, mout = extract_parameter_modes(full_opcode, 3)
+			self.write_memory(out, self.read_memory(in1, m1) + self.read_memory(in2, m2), mout)
 		elif opcode == 2:
 			in1, in2, out = self.read(3)
-			m1, m2 = extract_parameter_modes(full_opcode, 2)
-			self.program[out] = self.interpret_parameter(m1, in1) * self.interpret_parameter(m2, in2)
+			m1, m2, mout = extract_parameter_modes(full_opcode, 3)
+			self.write_memory(out, self.read_memory(in1, m1) * self.read_memory(in2, m2), mout)
 		elif opcode == 3:
 			out = self.read(1)[0]
+			mout = extract_parameter_modes(full_opcode, 1)[0]
 			val = self.read_input()
 			if val is not None:
-				self.program[out] = val
+				self.write_memory(out, val, mout)
 			else:
 				self.pointer -= 2
 				self.waiting_for_input = True
 		elif opcode == 4:
 			out = self.read(1)[0]
-			m1 = extract_parameter_modes(full_opcode, 1)[0]
-			self.output.append(self.interpret_parameter(m1, out))
+			mout = extract_parameter_modes(full_opcode, 1)[0]
+			self.output.append(self.read_memory(out, mout))
 		elif opcode == 5:
 			in1, in2 = self.read(2)
 			m1, m2 = extract_parameter_modes(full_opcode, 2)
-			if self.interpret_parameter(m1, in1) != 0:
-				self.pointer = self.interpret_parameter(m2, in2)
+			if self.read_memory(in1, m1) != 0:
+				self.pointer = self.read_memory(in2, m2)
 		elif opcode == 6:
 			in1, in2 = self.read(2)
 			m1, m2 = extract_parameter_modes(full_opcode, 2)
-			if self.interpret_parameter(m1, in1) == 0:
-				self.pointer = self.interpret_parameter(m2, in2)
+			if self.read_memory(in1, m1) == 0:
+				self.pointer = self.read_memory(in2, m2)
 		elif opcode == 7:
 			in1, in2, out = self.read(3)
-			m1, m2 = extract_parameter_modes(full_opcode, 2)
-			self.program[out] = int(self.interpret_parameter(m1, in1) < self.interpret_parameter(m2, in2))
+			m1, m2, mout = extract_parameter_modes(full_opcode, 3)
+			self.write_memory(out, int(self.read_memory(in1, m1) < self.read_memory(in2, m2)), mout)
 		elif opcode == 8:
 			in1, in2, out = self.read(3)
-			m1, m2 = extract_parameter_modes(full_opcode, 2)
-			self.program[out] = int(self.interpret_parameter(m1, in1) == self.interpret_parameter(m2, in2))
+			m1, m2, mout = extract_parameter_modes(full_opcode, 3)
+			self.write_memory(out, int(self.read_memory(in1, m1) == self.read_memory(in2, m2)), mout)
+		elif opcode == 9:
+			in1 = self.read(1)[0]
+			m1 = extract_parameter_modes(full_opcode, 1)[0]
+			self.relative_base += self.read_memory(in1, m1)
 		elif opcode == 99:
 			self.running = False
 		else:
