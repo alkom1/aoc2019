@@ -5,6 +5,7 @@ class Intcode:
 		self.running = True
 		self.input: list[int] = []
 		self.input_pointer = 0
+		self.waiting_for_input = False
 		self.output: list[int] = []
 
 	def read(self, n: int = 1) -> tuple[int,...]:
@@ -20,6 +21,17 @@ class Intcode:
 		else:
 			raise ValueError(f"Unknown parameter mode {mode}")
 
+	def read_input(self) -> int|None:
+		if self.input_pointer < len(self.input):
+			value = self.input[self.input_pointer]
+			self.input_pointer += 1
+			return value
+		return None
+
+	def insert_input(self, value: int):
+		self.input.append(value)
+		self.waiting_for_input = False
+
 	def step(self):
 		full_opcode = self.read(1)[0]
 		opcode = full_opcode % 100
@@ -33,8 +45,12 @@ class Intcode:
 			self.program[out] = self.interpret_parameter(m1, in1) * self.interpret_parameter(m2, in2)
 		elif opcode == 3:
 			out = self.read(1)[0]
-			self.program[out] = self.input[self.input_pointer]
-			self.input_pointer += 1
+			val = self.read_input()
+			if val is not None:
+				self.program[out] = val
+			else:
+				self.pointer -= 2
+				self.waiting_for_input = True
 		elif opcode == 4:
 			out = self.read(1)[0]
 			m1 = extract_parameter_modes(full_opcode, 1)[0]
@@ -63,7 +79,7 @@ class Intcode:
 			raise ValueError(f"Unknown opcode {opcode}")
 
 	def run(self):
-		while self.running:
+		while self.running and not self.waiting_for_input:
 			self.step()
 
 def extract_parameter_modes(opcode: int, n: int = 1) -> tuple[int,...]:

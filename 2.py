@@ -23,8 +23,8 @@ def part_two():
 				return 100 * noun + verb
 
 if __name__ == "__main__":
-	print("part one", part_one())
-	print("part two", part_two())
+	print("part one", part_one()) # 7210630
+	print("part two", part_two()) # 3892
 
 # fun fact: because these puzzles are 7 years old
 # and their solutions are widely available,

@@ -30,3 +30,13 @@
 ### Day 6: Universal Orbit Map
 - [text](https://adventofcode.com/2019/day/6)
 - [solution](6.py)
+
+### Day 7: Amplification Circuit
+- [text](https://adventofcode.com/2019/day/7)
+- [solution](7.py)
+
+### All intcode tasks
+*For me to know what i need to fix every time I change the API*
+- [day 2](2.py)
+- [day 5](5.py)
+- [day 7](7.py)
