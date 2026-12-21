@@ -35,6 +35,10 @@
 - [text](https://adventofcode.com/2019/day/7)
 - [solution](7.py)
 
+### Day 8: Space Image Format
+- [text](https://adventofcode.com/2019/day/8)
+- [solution](8.py)
+
 ### All intcode tasks
 *For me to know what i need to fix every time I change the API*
 - [day 2](2.py)
