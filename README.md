@@ -17,3 +17,7 @@
 - [text](https://adventofcode.com/2019/day/3)
 - [part one](3a.py)
 - [part two](3b.py)
+
+### Day 4: Secure Container
+- [text](https://adventofcode.com/2019/day/4)
+- [solution](4.py)
