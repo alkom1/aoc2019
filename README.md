@@ -26,3 +26,7 @@
 ### Day 5: Sunny with a Chance of Asteroids
 - [text](https://adventofcode.com/2019/day/5)
 - [solution](5.py)
+
+### Day 6: Universal Orbit Map
+- [text](https://adventofcode.com/2019/day/6)
+- [solution](6.py)
