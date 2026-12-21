@@ -12,3 +12,8 @@
 ### Day 2: 1202 Program Alarm
 - [text](https://adventofcode.com/2019/day/2)
 - [solution](2.py)
+
+### Day 3: Crossed Wires
+- [text](https://adventofcode.com/2019/day/3)
+- [part one](3a.py)
+- [part two](3b.py)
