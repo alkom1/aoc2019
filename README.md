@@ -43,6 +43,10 @@
 - [text](https://adventofcode.com/2019/day/9)
 - [solution](9.py)
 
+### Day 10: Monitoring Station
+- [text](https://adventofcode.com/2019/day/10)
+- [solution](10.py)
+
 ### All intcode tasks
 *For me to know what i need to fix every time I change the API*
 - [day 2](2.py)
