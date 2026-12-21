@@ -12,6 +12,7 @@
 ### Day 2: 1202 Program Alarm
 - [text](https://adventofcode.com/2019/day/2)
 - [solution](2.py)
+- [intcode.py](intcode.py)
 
 ### Day 3: Crossed Wires
 - [text](https://adventofcode.com/2019/day/3)
@@ -21,3 +22,7 @@
 ### Day 4: Secure Container
 - [text](https://adventofcode.com/2019/day/4)
 - [solution](4.py)
+
+### Day 5: Sunny with a Chance of Asteroids
+- [text](https://adventofcode.com/2019/day/5)
+- [solution](5.py)

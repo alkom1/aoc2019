@@ -3,31 +3,7 @@ with open("2.in.txt", "r") as f:
 
 PROGRAM: list[int] = [int(x) for x in INPUT]
 
-class Intcode:
-	def __init__(self, program: list[int]):
-		self.program = program.copy()
-		self.pointer = 0
-		self.running = True
-
-	def read_instruction(self)-> tuple[int, int, int, int]:
-		opcode, in1, in2, out = self.program[self.pointer:self.pointer + 4]
-		self.pointer += 4
-		return opcode, in1, in2, out
-
-	def step(self):
-		opcode, in1, in2, out = self.read_instruction()
-		if opcode == 1:
-			self.program[out] = self.program[in1] + self.program[in2]
-		elif opcode == 2:
-			self.program[out] = self.program[in1] * self.program[in2]
-		elif opcode == 99:
-			self.running = False
-		else:
-			raise ValueError(f"Unknown opcode {opcode}")
-
-	def run(self):
-		while self.running:
-			self.step()
+from intcode import Intcode
 
 def part_one():
 	intcode = Intcode(PROGRAM)
