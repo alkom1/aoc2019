@@ -58,7 +58,10 @@
 ### Day 13: Care Package
 - [text](https://adventofcode.com/2019/day/13)
 - [solution](13.py)
-  
+
+### Day 14: Space Stoichiometry
+- [text](https://adventofcode.com/2019/day/14)
+- [solution](14.py)
 
 ### All intcode tasks
 *For me to know what i need to fix every time I change the API*
