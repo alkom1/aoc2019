@@ -54,6 +54,10 @@
 ### Day 12: The N-Body Problem
 - [text](https://adventofcode.com/2019/day/12)
 - [solution](12.py)
+
+### Day 13: Care Package
+- [text](https://adventofcode.com/2019/day/13)
+- [solution](13.py)
   
 
 ### All intcode tasks
@@ -63,3 +67,4 @@
 - [day 7](7.py)
 - [day 9](9.py)
 - [day 11](11.py)
+- [day 13](13.py)
