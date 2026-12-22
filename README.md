@@ -50,6 +50,10 @@
 ### Day 11: Space Police
 - [text](https://adventofcode.com/2019/day/11)
 - [solution](11.py)
+
+### Day 12: The N-Body Problem
+- [text](https://adventofcode.com/2019/day/12)
+- [solution](12.py)
   
 
 ### All intcode tasks
