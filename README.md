@@ -67,8 +67,11 @@
 - [text](https://adventofcode.com/2019/day/15)
 - [solution](15.py)
 
+### Day 17: Set and Forget
+- [text](https://adventofcode.com/2019/day/15)
+- [solution](15.py)
+
 ### All intcode tasks
-*For me to know what i need to fix every time I change the API*
 - [day 2](2.py)
 - [day 5](5.py)
 - [day 7](7.py)
@@ -76,3 +79,4 @@
 - [day 11](11.py)
 - [day 13](13.py)
 - [day 15](15.py)
+- [day 17](17.py)
